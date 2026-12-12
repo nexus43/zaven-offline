@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="ZAVEN OFFLINE - Seu espaço digital sem internet.">
+  <title>ZAVEN OFFLINE</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">Z</div>
+      <span>ZAVEN <small>OFFLINE</small></span>
+    </div>
+
+    <p class="section-label">MENU PRINCIPAL</p>
+    <button class="nav active" data-page="home">⌂ Início</button>
+    <button class="nav" data-page="notes">▤ Bloco de notas</button>
+    <button class="nav" data-page="library">▣ Biblioteca</button>
+    <button class="nav" data-page="tools">⚙ Ferramentas</button>
+
+    <div class="sidebar-bottom">
+      <div class="connection">
+        <span class="dot"></span>
+        <div>
+          <strong id="connectionStatus">Verificando...</strong>
+          <small>Estado da conexão</small>
+        </div>
+      </div>
+      <small>ZAVEN OFFLINE v1.0</small>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h2 id="pageTitle">Início</h2>
+        <p>Seu espaço digital independente.</p>
+      </div>
+      <div class="clock" id="clock">--:--:--</div>
+    </header>
+
+    <section class="page active" id="home">
+      <div class="welcome">
+        <span>AMBIENTE DIGITAL</span>
+        <h1>Bem-vindo ao <b>ZAVEN.</b></h1>
+        <p>Suas ferramentas digitais, mesmo sem internet.</p>
+      </div>
+
+      <div class="stats">
+        <article class="card">
+          <small>CONEXÃO</small>
+          <h2 id="internetCard">Verificando</h2>
+          <p>Estado do navegador</p>
+        </article>
+        <article class="card">
+          <small>ANOTAÇÕES</small>
+          <h2 id="noteCount">0</h2>
+          <p>Textos salvos</p>
+        </article>
+        <article class="card">
+          <small>ARQUIVOS</small>
+          <h2 id="fileCount">0</h2>
+          <p>Itens na biblioteca</p>
+        </article>
+      </div>
+
+      <h3>Acesso rápido</h3>
+      <div class="quick">
+        <button class="card action" data-open="notes">
+          <span>▤</span>
+          <strong>Bloco de notas</strong>
+          <small>Escreva e salve textos.</small>
+        </button>
+        <button class="card action" data-open="library">
+          <span>▣</span>
+          <strong>Biblioteca</strong>
+          <small>Armazene arquivos locais.</small>
+        </button>
+        <button class="card action" data-open="tools">
+          <span>⚙</span>
+          <strong>Ferramentas</strong>
+          <small>Utilidades offline.</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="page" id="notes">
+      <h2>Bloco de notas</h2>
+      <p class="muted">Suas anotações ficam salvas neste dispositivo.</p>
+
+      <input id="noteTitle" placeholder="Título da anotação...">
+      <textarea id="noteContent" placeholder="Comece a escrever..."></textarea>
+
+      <div class="actions">
+        <button class="primary" id="saveNote">Salvar anotação</button>
+        <button class="secondary" id="clearNote">Limpar</button>
+      </div>
+
+      <h3>Anotações salvas</h3>
+      <div id="notesList" class="saved-list"></div>
+    </section>
+
+    <section class="page" id="library">
+      <h2>Biblioteca offline</h2>
+      <p class="muted">Guarde arquivos no armazenamento do navegador.</p>
+
+      <label class="upload">
+        <span>+</span>
+        <strong>Adicionar arquivo</strong>
+        <small>Selecione um arquivo do seu dispositivo.</small>
+        <input type="file" id="fileInput" multiple>
+      </label>
+
+      <div id="fileList" class="saved-list"></div>
+    </section>
+
+    <section class="page" id="tools">
+      <h2>Ferramentas</h2>
+      <p class="muted">Utilidades que funcionam localmente.</p>
+
+      <div class="card tool">
+        <h3>Contador de palavras</h3>
+        <textarea id="wordText" placeholder="Digite seu texto..."></textarea>
+        <p>Palavras: <strong id="wordCount">0</strong></p>
+        <p>Caracteres: <strong id="charCount">0</strong></p>
+      </div>
+
+      <div class="card tool">
+        <h3>Gerador de senhas aleatórias</h3>
+        <p class="muted">Gera uma senha localmente no navegador.</p>
+        <button class="primary" id="generatePassword">Gerar senha</button>
+        <div class="password" id="passwordResult">Sua senha aparecerá aqui.</div>
+        <button class="secondary" id="copyPassword">Copiar</button>
+      </div>
+    </section>
+
+    <footer>
+      ZAVEN OFFLINE © 2026 — Desenvolvido para funcionar localmente.
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
