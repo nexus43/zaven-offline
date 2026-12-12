@@ -1,0 +1,12 @@
+
+{
+  "name": "ZAVEN OFFLINE",
+  "short_name": "ZAVEN",
+  "description": "Seu ambiente digital offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "icons": []
+}
